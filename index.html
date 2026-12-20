@@ -2,9 +2,47 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LM Web Design Portfolio</title>
+    <title>Leeland Miller — Software &amp; Interactive Web Projects</title>
+    <meta
+      name="description"
+      content="Personal index of software, interactive atlases, and small web products built by Leeland Miller — featuring Only Words, Curio, Betbot, Pacific War Battle Atlas, The Candlestick Handbook, and Pitchyard."
+    />
+    <meta property="og:title" content="Leeland Miller — Software & Interactive Web Projects" />
+    <meta
+      property="og:description"
+      content="Independent software, interactive atlases, and small web products built by Leeland Miller."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://leeland.io" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Leeland Miller — Software & Interactive Web Projects" />
+    <meta
+      name="twitter:description"
+      content="Independent software, interactive atlases, and small web products built by Leeland Miller."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ECEFE9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1015" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('leeland-theme');
+          if (stored === 'light' || stored === 'dark') {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (e) {
+          // Ignore storage errors (e.g. private browsing restrictions).
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
