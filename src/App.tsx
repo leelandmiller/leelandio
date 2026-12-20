@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { ArrowDown, ArrowUp, ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Menu, X } from 'lucide-react';
 import {
   FEATURED_PROJECTS,
   FILTER_OPTIONS,
-  GITHUB_URL,
   matchesFilter,
   type FilterKey,
 } from './data/projects';
@@ -50,11 +49,11 @@ function HomePage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-[var(--rule)] bg-[var(--bg)]/90 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-[var(--rule)] bg-[var(--bg)]/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <a
             href="#top"
-            className="inline-flex items-center gap-2.5 font-mono text-[13px] font-medium tracking-tight text-[var(--ink)]"
+            className="inline-flex items-center gap-2.5 font-mono text-[13px] font-semibold tracking-tight text-[var(--ink)]"
           >
             <BrandMark />
             <span>leeland.io</span>
@@ -65,25 +64,15 @@ function HomePage() {
               <a
                 key={link.href}
                 href={link.href}
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.04em] text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.04em] text-[var(--ink-2)] transition-colors hover:text-[var(--accent)]"
               >
-                <span className="text-[var(--ink-3)]">{link.num}</span>
+                <span className="font-semibold text-[var(--ink-3)]">{link.num}</span>
                 <span>{link.label}</span>
               </a>
             ))}
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden h-8 items-center gap-1 rounded-[4px] border border-[var(--rule)] bg-[var(--surface)] px-2.5 font-mono text-[11px] text-[var(--ink-2)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] sm:inline-flex"
-            >
-              <span>GitHub</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-
             <ThemeToggle />
 
             <button
@@ -91,7 +80,7 @@ function HomePage() {
               onClick={() => setMobileMenuOpen((open) => !open)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-[var(--rule)] bg-[var(--surface)] text-[var(--ink-2)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)] md:hidden"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-[var(--rule)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] md:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -113,22 +102,12 @@ function HomePage() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2 rounded-[3px] px-2 py-2 font-mono text-[12px] text-[var(--ink-2)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--ink)]"
+                  className="flex items-center gap-2 rounded-[3px] px-2 py-2 font-mono text-[12px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--accent)]"
                 >
                   <span className="text-[var(--ink-3)]">{link.num}</span>
                   <span>{link.label}</span>
                 </a>
               ))}
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between rounded-[3px] border-t border-[var(--rule)] px-2 pb-1.5 pt-2.5 mt-1 font-mono text-[12px] text-[var(--ink)] hover:text-[var(--accent)]"
-              >
-                <span>GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
             </div>
           </nav>
         )}
@@ -140,8 +119,8 @@ function HomePage() {
           className="drafting-grid border-b border-[var(--rule)] pb-12 pt-24 sm:pb-16 sm:pt-28"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--rule)] pb-3 font-mono text-[11px] tracking-[0.06em] text-[var(--ink-3)]">
-              <span className="text-[var(--ink-2)]">INDEX // LEELAND MILLER</span>
+            <div className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--rule)] pb-3 font-mono text-[11px] font-medium tracking-[0.06em] text-[var(--ink-2)]">
+              <span className="font-semibold text-[var(--ink)]">INDEX // LEELAND MILLER</span>
               <span aria-hidden="true" className="text-[var(--rule-strong)]">
                 ·
               </span>
@@ -149,7 +128,7 @@ function HomePage() {
               <span aria-hidden="true" className="hidden text-[var(--rule-strong)] sm:inline">
                 ·
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[var(--signal)]">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--signal)]">
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-[var(--signal)]"
                   aria-hidden="true"
@@ -171,25 +150,16 @@ function HomePage() {
                 <div className="mt-6 flex flex-wrap items-center gap-2.5">
                   <a
                     href="#projects"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-[4px] bg-[var(--ink)] px-4 text-[13px] font-semibold text-[var(--surface)] transition-opacity hover:opacity-90"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-[4px] bg-[var(--accent)] px-4 text-[13px] font-semibold text-white transition-opacity hover:opacity-95"
                   >
                     <span>Explore Projects</span>
                     <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                   <a
                     href="#domains"
-                    className="inline-flex h-10 items-center rounded-[4px] border border-[var(--rule-strong)] bg-[var(--surface)] px-4 text-[13px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    className="inline-flex h-10 items-center rounded-[4px] border border-[var(--ink)] bg-[var(--surface)] px-4 text-[13px] font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-[var(--surface)]"
                   >
                     Domain Directory
-                  </a>
-                  <a
-                    href={GITHUB_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center gap-1 rounded-[4px] border border-[var(--rule)] bg-[var(--surface)] px-3.5 font-mono text-[12px] text-[var(--ink-2)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)]"
-                  >
-                    <span>GitHub</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -198,32 +168,26 @@ function HomePage() {
                 aria-label="Index manifest"
                 className="overflow-hidden rounded-[4px] border border-[var(--rule)] bg-[var(--surface)] lg:col-span-4"
               >
-                <div className="flex items-center justify-between border-b border-[var(--rule)] bg-[var(--surface-2)] px-4 py-2 font-mono text-[10px] tracking-[0.08em] text-[var(--ink-3)]">
+                <div className="flex items-center justify-between border-b border-[var(--rule)] bg-[var(--surface-2)] px-4 py-2 font-mono text-[10px] font-semibold tracking-[0.08em] text-[var(--ink-2)]">
                   <span>INDEX MANIFEST</span>
                   <span>REV 2026.12</span>
                 </div>
                 <dl className="divide-y divide-[var(--rule)] font-mono text-[11px]">
                   <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-                    <dt className="text-[var(--ink-3)]">DOMAIN</dt>
-                    <dd className="font-medium text-[var(--ink)]">leeland.io</dd>
+                    <dt className="font-medium text-[var(--ink-3)]">DOMAIN</dt>
+                    <dd className="font-semibold text-[var(--ink)]">leeland.io</dd>
                   </div>
                   <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-                    <dt className="text-[var(--ink-3)]">SUBDOMAINS</dt>
-                    <dd className="text-[var(--signal)]">curio · betbot</dd>
+                    <dt className="font-medium text-[var(--ink-3)]">SUBDOMAINS</dt>
+                    <dd className="font-semibold text-[var(--signal)]">curio · betbot</dd>
                   </div>
                   <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-                    <dt className="text-[var(--ink-3)]">STANDALONE</dt>
-                    <dd className="text-[var(--ink)]">4 domains</dd>
+                    <dt className="font-medium text-[var(--ink-3)]">STANDALONE</dt>
+                    <dd className="font-semibold text-[var(--ink)]">4 domains</dd>
                   </div>
                   <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-                    <dt className="text-[var(--ink-3)]">ARCHIVE</dt>
-                    <dd className="text-[var(--ink-2)]">5 Shopify &amp; client builds</dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-                    <dt className="text-[var(--ink-3)]">STACK</dt>
-                    <dd className="text-right text-[var(--ink-2)]">
-                      TypeScript · React · Python
-                    </dd>
+                    <dt className="font-medium text-[var(--ink-3)]">ARCHIVE</dt>
+                    <dd className="font-medium text-[var(--ink-2)]">5 Shopify &amp; client builds</dd>
                   </div>
                 </dl>
               </aside>
@@ -235,7 +199,7 @@ function HomePage() {
           <section id="projects" className="scroll-mt-20 py-14 sm:py-16">
             <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <p className="font-mono text-[11px] tracking-[0.08em] text-[var(--ink-3)]">
+                <p className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[var(--accent)]">
                   01 / FEATURED WORK
                 </p>
                 <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
@@ -259,14 +223,14 @@ function HomePage() {
                       onClick={() => setActiveFilter(option.key)}
                       className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1.5 font-mono text-[11px] transition-colors ${
                         selected
-                          ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--surface)]'
-                          : 'border-[var(--rule)] bg-[var(--surface)] text-[var(--ink-2)] hover:border-[var(--rule-strong)] hover:text-[var(--ink)]'
+                          ? 'border-[var(--ink)] bg-[var(--ink)] font-semibold text-[var(--surface)]'
+                          : 'border-[var(--rule)] bg-[var(--surface)] font-medium text-[var(--ink-2)] hover:border-[var(--rule-strong)] hover:text-[var(--ink)]'
                       }`}
                     >
                       <span>{option.label}</span>
                       <span
                         className={`tabular-nums ${
-                          selected ? 'text-[var(--surface)]/75' : 'text-[var(--ink-3)]'
+                          selected ? 'text-[var(--surface)]/80' : 'text-[var(--ink-3)]'
                         }`}
                       >
                         ({option.count})
@@ -278,8 +242,8 @@ function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {visibleProjects.map((project) => (
-                <ProjectCard key={project.index} project={project} />
+              {visibleProjects.map((project, idx) => (
+                <ProjectCard key={project.index} project={project} priority={idx < 2} />
               ))}
             </div>
           </section>
@@ -290,30 +254,21 @@ function HomePage() {
       </main>
 
       <footer className="border-t border-[var(--rule)] bg-[var(--surface)]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 font-mono text-[11px] text-[var(--ink-3)] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2.5 text-[var(--ink-2)]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 font-mono text-[11px] text-[var(--ink-2)] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5 font-medium text-[var(--ink)]">
             <BrandMark />
             <span>leeland.io · Leeland Miller</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
-            >
-              <span>GitHub</span>
-              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-            </a>
-            <a
               href="#top"
-              className="inline-flex items-center gap-1 text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]"
+              className="inline-flex items-center gap-1 font-medium text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
             >
               <span>Top</span>
               <ArrowUp className="h-3 w-3" aria-hidden="true" />
             </a>
-            <span>© 2026</span>
+            <span className="text-[var(--ink-3)]">© 2026</span>
           </div>
         </div>
       </footer>

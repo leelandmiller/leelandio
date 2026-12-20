@@ -54,7 +54,7 @@ export function ArchiveSection() {
     <section id="archive" className="scroll-mt-20 py-14 sm:py-16">
       <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-[11px] tracking-[0.08em] text-[var(--ink-3)]">
+          <p className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[var(--accent)]">
             03 / ARCHIVE
           </p>
           <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
@@ -68,7 +68,7 @@ export function ArchiveSection() {
       </div>
 
       <div className="overflow-hidden rounded-[4px] border border-[var(--rule)] bg-[var(--surface)]">
-        <div className="hidden grid-cols-[44px_minmax(190px,1.2fr)_165px_1fr_92px] items-center gap-4 border-b border-[var(--rule)] bg-[var(--surface-2)] px-4 py-2.5 font-mono text-[10px] tracking-[0.08em] text-[var(--ink-3)] md:grid">
+        <div className="hidden grid-cols-[44px_minmax(190px,1.2fr)_165px_1fr_92px] items-center gap-4 border-b border-[var(--rule)] bg-[var(--surface-2)] px-4 py-2.5 font-mono text-[10px] font-semibold tracking-[0.08em] text-[var(--ink-2)] md:grid">
           <span>ID</span>
           <span>PROJECT</span>
           <span>CATEGORY</span>
@@ -82,23 +82,23 @@ export function ArchiveSection() {
               <button
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className="grid w-full grid-cols-1 gap-1.5 px-4 py-3.5 text-left transition-colors hover:bg-[var(--bg)]/70 focus-visible:outline-offset-[-2px] md:grid-cols-[44px_minmax(190px,1.2fr)_165px_1fr_92px] md:items-center md:gap-4"
+                className="grid w-full grid-cols-1 gap-1.5 px-4 py-3.5 text-left transition-colors hover:bg-[var(--surface-2)]/60 focus-visible:outline-offset-[-2px] md:grid-cols-[44px_minmax(190px,1.2fr)_165px_1fr_92px] md:items-center md:gap-4"
               >
                 <div className="flex items-center justify-between md:contents">
-                  <span className="font-mono text-[11px] tabular-nums text-[var(--ink-3)]">
+                  <span className="font-mono text-[11px] font-semibold tabular-nums text-[var(--ink-3)]">
                     {project.index}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--rule)] bg-[var(--bg)] px-2 py-0.5 font-mono text-[10px] text-[var(--ink-2)] md:hidden">
+                  <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--rule)] bg-[var(--surface-2)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--ink)] md:hidden">
                     <Eye className="h-3 w-3" aria-hidden="true" />
                     Preview
                   </span>
                 </div>
 
-                <span className="text-[14px] font-semibold text-[var(--ink)]">
+                <span className="text-[14px] font-bold text-[var(--ink)]">
                   {project.name}
                 </span>
 
-                <span className="w-fit rounded-[2px] border border-[var(--rule)] bg-[var(--bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-2)]">
+                <span className="w-fit rounded-[2px] border border-[var(--rule)] bg-[var(--bg)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--ink-2)]">
                   {project.category}
                 </span>
 
@@ -106,7 +106,7 @@ export function ArchiveSection() {
                   {project.summary}
                 </span>
 
-                <span className="hidden items-center justify-end gap-1.5 font-mono text-[11px] text-[var(--accent)] md:inline-flex">
+                <span className="hidden items-center justify-end gap-1.5 font-mono text-[11px] font-semibold text-[var(--accent)] md:inline-flex">
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                   Preview
                 </span>
@@ -121,16 +121,16 @@ export function ArchiveSection() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="archive-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6"
           onClick={() => setActiveIndex(null)}
         >
           <div
             className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-[4px] border border-[var(--rule-strong)] bg-[var(--surface)]"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-4 border-b border-[var(--rule)] px-4 py-3 sm:px-5">
+            <div className="flex items-center justify-between gap-4 border-b border-[var(--rule)] bg-[var(--surface-2)] px-4 py-3 sm:px-5">
               <div className="min-w-0">
-                <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.06em] text-[var(--ink-3)]">
+                <div className="flex items-center gap-2 font-mono text-[10px] font-medium tracking-[0.06em] text-[var(--ink-2)]">
                   <span>{activeProject.index}</span>
                   <span>/</span>
                   <span>{activeProject.category.toUpperCase()}</span>
@@ -148,7 +148,7 @@ export function ArchiveSection() {
                   type="button"
                   onClick={goPrev}
                   aria-label="Previous archive project"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[var(--rule)] bg-[var(--bg)] text-[var(--ink-2)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[var(--rule)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:bg-[var(--bg)]"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -156,7 +156,7 @@ export function ArchiveSection() {
                   type="button"
                   onClick={goNext}
                   aria-label="Next archive project"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[var(--rule)] bg-[var(--bg)] text-[var(--ink-2)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[var(--rule)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:bg-[var(--bg)]"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -164,14 +164,14 @@ export function ArchiveSection() {
                   type="button"
                   onClick={() => setActiveIndex(null)}
                   aria-label="Close preview"
-                  className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[var(--rule)] bg-[var(--bg)] text-[var(--ink-2)] transition-colors hover:border-[var(--rule-strong)] hover:text-[var(--ink)]"
+                  className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[var(--rule)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--rule-strong)] hover:bg-[var(--bg)]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            <div className="overflow-auto bg-[var(--surface-2)] p-3 sm:p-4">
+            <div className="overflow-auto bg-[var(--bg)] p-3 sm:p-4">
               <img
                 src={activeProject.image}
                 alt={`${activeProject.name} screenshot`}
@@ -182,7 +182,7 @@ export function ArchiveSection() {
 
             <div className="flex flex-col gap-1 border-t border-[var(--rule)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
               <p className="text-[13px] text-[var(--ink-2)]">{activeProject.summary}</p>
-              <span className="shrink-0 font-mono text-[10px] tabular-nums tracking-[0.06em] text-[var(--ink-3)]">
+              <span className="shrink-0 font-mono text-[10px] font-medium tabular-nums tracking-[0.06em] text-[var(--ink-3)]">
                 {activeIndex + 1} / {ARCHIVE_PROJECTS.length} · ESC TO CLOSE
               </span>
             </div>
