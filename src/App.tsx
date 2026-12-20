@@ -257,7 +257,7 @@ function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 font-mono text-[11px] text-[var(--ink-2)] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5 font-medium text-[var(--ink)]">
             <BrandMark />
-            <span>leeland.io · Leeland Miller</span>
+            <span>leeland.io</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
