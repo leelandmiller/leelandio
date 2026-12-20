@@ -119,6 +119,19 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Finds local businesses without websites on Google Maps, generates a finished website tailored to each business, and writes the outreach pitch — $29 once, no subscription.',
     highlights: ['Google Maps discovery', 'Instant site builds', 'One-time $29'],
   },
+  {
+    index: '07',
+    name: 'Salt Index',
+    url: 'https://salt.leeland.io',
+    displayHost: 'salt.leeland.io',
+    domainKind: 'subdomain',
+    category: 'interactive',
+    categoryLabel: 'GAME',
+    screenshot: '/images/projects/salt-index.png',
+    summary:
+      'Browser-based 4v4 multiplayer shooter. Drop into Team Deathmatch or Control across five maps, from a storm-lashed terminal to a mountain outpost. Bots fill any open slots.',
+    highlights: ['4v4 multiplayer', '5 maps · 2 modes', 'Plays in the browser'],
+  },
 ];
 
 export const DOMAIN_DIRECTORY: DomainEntry[] = [
@@ -141,6 +154,13 @@ export const DOMAIN_DIRECTORY: DomainEntry[] = [
     host: 'betbot.leeland.io',
     url: 'https://betbot.leeland.io',
     project: 'Betbot — SPY Close Market',
+    kind: 'subdomain',
+    routingLabel: 'leeland.io subdomain',
+  },
+  {
+    host: 'salt.leeland.io',
+    url: 'https://salt.leeland.io',
+    project: 'Salt Index',
     kind: 'subdomain',
     routingLabel: 'leeland.io subdomain',
   },

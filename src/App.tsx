@@ -133,7 +133,7 @@ function HomePage() {
                   className="h-1.5 w-1.5 rounded-full bg-[var(--signal)]"
                   aria-hidden="true"
                 />
-                6 FEATURED BUILDS · 2 ON LEELAND.IO
+                7 FEATURED BUILDS · 3 ON LEELAND.IO
               </span>
             </div>
 
@@ -143,7 +143,7 @@ function HomePage() {
                   Independent software, interactive atlases, and small web products.
                 </h1>
                 <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[var(--ink-2)] sm:text-base">
-                  A single directory for what I build and ship — word games, private wishlists,
+                  A single directory for what I build and ship — word games, a multiplayer shooter, private wishlists,
                   market prediction bots, cartographic timelines, and tools built for the open web.
                 </p>
 
@@ -179,7 +179,7 @@ function HomePage() {
                   </div>
                   <div className="flex items-center justify-between gap-4 px-4 py-2.5">
                     <dt className="font-medium text-[var(--ink-3)]">SUBDOMAINS</dt>
-                    <dd className="font-semibold text-[var(--signal)]">curio · betbot</dd>
+                    <dd className="font-semibold text-[var(--signal)]">curio · betbot · salt</dd>
                   </div>
                   <div className="flex items-center justify-between gap-4 px-4 py-2.5">
                     <dt className="font-medium text-[var(--ink-3)]">STANDALONE</dt>
